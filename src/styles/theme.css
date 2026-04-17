@@ -1,0 +1,200 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* System font size base */
+  --font-size: 16px;
+  
+  /* Typography scale - ausgewogen für gute Skalierbarkeit */
+  --text-xs: 0.875rem;    /* 14px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  
+  /* Dunkleres Grün als Primärfarbe - hoher Kontrast */
+  --primary: oklch(0.55 0.18 155);           /* Dunkleres, kräftigeres Grün */
+  --primary-foreground: oklch(0.99 0 0);     /* Weiß für hohen Kontrast */
+  
+  /* Orange/Rötlich als Sekundärfarbe */
+  --secondary: oklch(0.68 0.18 35);          /* Orange-Rot */
+  --secondary-foreground: oklch(0.99 0 0);   /* Weiß */
+  
+  /* Hintergründe und Karten */
+  --background: oklch(0.96 0.005 155);       /* Sehr leichter Grünstich */
+  --foreground: oklch(0.12 0 0);             /* Fast Schwarz - hoher Kontrast */
+  --card: oklch(0.99 0 0);                   /* Fast Weiß */
+  --card-foreground: oklch(0.12 0 0);        /* Fast Schwarz */
+  
+  /* Muted Farben - mehr Grün */
+  --muted: oklch(0.90 0.02 155);             /* Grünliches Grau */
+  --muted-foreground: oklch(0.42 0 0);       /* Dunkelgrau */
+  
+  /* Accent - Sekundärfarben-Grünton für Hover */
+  --accent: oklch(0.94 0.015 155);           /* Helles Grüngrau - wie Hover */
+  --accent-foreground: oklch(0.12 0 0);      /* Fast Schwarz */
+  
+  /* Destructive - Rot für Lösch-Aktionen */
+  --destructive: oklch(0.52 0.24 25);        /* Kräftiges dunkles Rot */
+  --destructive-foreground: oklch(0.99 0 0); /* Weiß */
+  
+  /* Borders und Inputs */
+  --border: oklch(0.82 0.01 155);            /* Grünlicher Grauton */
+  --input: oklch(0.82 0.01 155);
+  --input-background: oklch(0.98 0.005 155); /* Sehr helles Grün-Weiß */
+  --switch-background: oklch(0.78 0.01 155);
+  
+  /* Ring für Focus */
+  --ring: oklch(0.55 0.18 155);              /* Primärfarbe */
+  
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Border Radius - minimal */
+  --radius: 0.125rem;  /* 2px */
+  
+  /* Popovers */
+  --popover: oklch(0.99 0 0);
+  --popover-foreground: oklch(0.12 0 0);
+  
+  /* Charts */
+  --chart-1: oklch(0.55 0.18 155);  /* Dunkleres Grün */
+  --chart-2: oklch(0.68 0.18 35);   /* Orange */
+  --chart-3: oklch(0.60 0.20 250);  /* Blau */
+  --chart-4: oklch(0.70 0.15 130);  /* Hellgrün */
+  --chart-5: oklch(0.52 0.24 25);   /* Rot */
+}
+
+.dark {
+  --background: oklch(0.13 0.01 155);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.19 0.015 155);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.19 0.015 155);
+  --popover-foreground: oklch(0.97 0 0);
+  --primary: oklch(0.65 0.18 155);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.68 0.18 35);
+  --secondary-foreground: oklch(0.99 0 0);
+  --muted: oklch(0.25 0.015 155);
+  --muted-foreground: oklch(0.63 0 0);
+  --accent: oklch(0.23 0.02 155);
+  --accent-foreground: oklch(0.97 0 0);
+  --destructive: oklch(0.55 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.30 0.02 155);
+  --input: oklch(0.30 0.02 155);
+  --input-background: oklch(0.18 0.015 155);
+  --ring: oklch(0.65 0.18 155);
+  --error: oklch(0.65 0.24 25);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 1px);
+  --radius-xl: calc(var(--radius) + 2px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /**
+  * Default typography styles - ausgewogen für gute Skalierbarkeit
+  * Alle Größen in rem für Skalierung mit System-Schriftgröße
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  p {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+    word-wrap: break-word;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  input, select, textarea {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
