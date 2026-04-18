@@ -36,47 +36,22 @@ export function ProductTable() {
   const isLowStock = (stock: number, minStock: number) => stock < minStock;
 
   return (
-    <div
-      className="bg-card border border-border overflow-hidden relative"
-      style={{
+    <div 
+      className="bg-card border border-border overflow-hidden relative" 
+      style={{ 
         borderRadius: 'var(--radius)',
         boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04)',
-        clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)'
+        clipPath: 'polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px)'
       }}
     >
-      {/* Border on top-left diagonal cut */}
-      <svg
-        className="absolute top-0 left-0 z-10"
-        width="16"
-        height="16"
-        style={{ pointerEvents: 'none' }}
-      >
-        <line
-          x1="0"
-          y1="16"
-          x2="16"
-          y2="0"
-          stroke="var(--border)"
-          strokeWidth="1"
-        />
-      </svg>
-
-      {/* Border on bottom-right diagonal cut */}
-      <svg
-        className="absolute bottom-0 right-0 z-10"
-        width="16"
-        height="16"
-        style={{ pointerEvents: 'none' }}
-      >
-        <line
-          x1="0"
-          y1="16"
-          x2="16"
-          y2="0"
-          stroke="var(--border)"
-          strokeWidth="1"
-        />
-      </svg>
+      {/* Gradient border on left */}
+      <div 
+        className="absolute left-0 top-0 bottom-0 w-1"
+        style={{
+          background: 'linear-gradient(to bottom, var(--primary), var(--secondary))',
+        }}
+      />
+      
       {/* Header */}
       <div className="p-4 border-b border-border relative bg-gradient-to-r from-card to-accent/30">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

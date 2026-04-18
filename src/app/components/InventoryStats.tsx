@@ -13,51 +13,17 @@ function StatCard({ title, value, icon, trend, bgColor }: StatCardProps) {
   const isWarning = title === "Niedriger Bestand";
   
   return (
-    <div
-      className={`${bgColor} p-4 border border-border relative overflow-hidden`}
-      style={{
+    <div 
+      className={`${bgColor} p-4 border border-border relative overflow-hidden`} 
+      style={{ 
         borderRadius: 'var(--radius)',
         boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04)',
-        clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)'
+        clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)'
       }}
     >
-      {/* Border on top-left diagonal cut */}
-      <svg
-        className="absolute top-0 left-0"
-        width="16"
-        height="16"
-        style={{ pointerEvents: 'none' }}
-      >
-        <line
-          x1="0"
-          y1="16"
-          x2="16"
-          y2="0"
-          stroke="var(--border)"
-          strokeWidth="1"
-        />
-      </svg>
-
-      {/* Border on bottom-right diagonal cut */}
-      <svg
-        className="absolute bottom-0 right-0"
-        width="16"
-        height="16"
-        style={{ pointerEvents: 'none' }}
-      >
-        <line
-          x1="0"
-          y1="16"
-          x2="16"
-          y2="0"
-          stroke="var(--border)"
-          strokeWidth="1"
-        />
-      </svg>
-
       {/* Diagonal accent in bottom-right corner */}
-      <div
-        className="absolute bottom-0 right-0 w-20 h-20 opacity-10"
+      <div 
+        className="absolute bottom-0 right-0 w-16 h-16 opacity-10"
         style={{
           background: isWarning ? 'var(--secondary)' : 'var(--primary)',
           clipPath: 'polygon(100% 0, 100% 100%, 0 100%)'
