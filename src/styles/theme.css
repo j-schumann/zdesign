@@ -80,7 +80,7 @@
   --secondary: oklch(0.68 0.18 35);
   --secondary-foreground: oklch(0.99 0 0);
   --muted: oklch(0.25 0.015 155);
-  --muted-foreground: oklch(0.63 0 0);
+  --muted-foreground: oklch(0.82 0 0);
   --accent: oklch(0.23 0.02 155);
   --accent-foreground: oklch(0.97 0 0);
   --destructive: oklch(0.55 0.24 25);
@@ -196,5 +196,30 @@
     font-size: var(--text-base);
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
+  }
+
+  /* Fix number input spinner buttons - make arrows white in light theme */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+    filter: invert(1);
+    cursor: pointer;
+  }
+
+  /* In dark mode, don't invert (they're already light) */
+  .dark input[type="number"]::-webkit-inner-spin-button,
+  .dark input[type="number"]::-webkit-outer-spin-button {
+    filter: none;
+  }
+
+  /* Ensure select boxes match input height */
+  select {
+    height: auto;
+    min-height: 2.5rem;
+  }
+
+  input[type="text"],
+  input[type="number"] {
+    height: 2.5rem;
   }
 }

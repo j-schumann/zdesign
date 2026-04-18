@@ -81,22 +81,58 @@ export function Navigation() {
                 {openMenu === item.label && (
                   <>
                     {/* Backdrop */}
-                    <div 
-                      className="fixed inset-0 z-10"
+                    <div
+                      className="fixed inset-0"
+                      style={{ zIndex: 9998 }}
                       onClick={() => setOpenMenu(null)}
                     />
-                    
+
                     {/* Dropdown */}
                     <div
-                      className="absolute top-full left-0 mt-1 bg-card border border-border shadow-lg overflow-hidden z-20"
+                      className="absolute top-full left-0 mt-1 bg-card border border-border shadow-lg overflow-hidden"
                       style={{
                         borderRadius: 'var(--radius)',
                         minWidth: '200px',
-                        clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)'
+                        clipPath: 'polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px)',
+                        zIndex: 9999,
                       }}
                     >
+                      {/* Border on top-left diagonal cut */}
+                      <svg
+                        className="absolute top-0 left-0"
+                        width="8"
+                        height="8"
+                        style={{ pointerEvents: 'none', zIndex: 10 }}
+                      >
+                        <line
+                          x1="0"
+                          y1="8"
+                          x2="8"
+                          y2="0"
+                          stroke="var(--border)"
+                          strokeWidth="1"
+                        />
+                      </svg>
+
+                      {/* Border on bottom-right diagonal cut */}
+                      <svg
+                        className="absolute bottom-0 right-0"
+                        width="8"
+                        height="8"
+                        style={{ pointerEvents: 'none', zIndex: 10 }}
+                      >
+                        <line
+                          x1="0"
+                          y1="8"
+                          x2="8"
+                          y2="0"
+                          stroke="var(--border)"
+                          strokeWidth="1"
+                        />
+                      </svg>
+
                       {/* Thin gradient border on left */}
-                      <div 
+                      <div
                         className="absolute left-0 top-0 bottom-0 w-0.5"
                         style={{
                           background: 'linear-gradient(to bottom, var(--primary), var(--secondary))',

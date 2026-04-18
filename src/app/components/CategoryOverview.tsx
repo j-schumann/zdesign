@@ -17,16 +17,50 @@ const categories: CategoryData[] = [
 
 export function CategoryOverview() {
   return (
-    <div 
-      className="bg-card border-0 p-5 relative overflow-hidden" 
-      style={{ 
+    <div
+      className="bg-card border-0 p-5 relative overflow-hidden"
+      style={{
         borderRadius: 'var(--radius)',
-        boxShadow: '0 1px 3px 0 rgba(16, 185, 129, 0.2), 0 10px 15px -3px rgba(16, 185, 129, 0.05), inset 0 0 0 1px rgba(16, 185, 129, 0.1)',
+        boxShadow: '0 1px 3px 0 rgba(16, 185, 129, 0.2), 0 10px 15px -3px rgba(16, 185, 129, 0.05), inset 0 0 0 2px rgba(16, 185, 129, 0.15)',
         clipPath: 'polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px)'
       }}
     >
+      {/* Border on top-left diagonal cut */}
+      <svg
+        className="absolute top-0 left-0"
+        width="16"
+        height="16"
+        style={{ pointerEvents: 'none' }}
+      >
+        <line
+          x1="0"
+          y1="16"
+          x2="16"
+          y2="0"
+          stroke="var(--border)"
+          strokeWidth="1"
+        />
+      </svg>
+
+      {/* Border on bottom-right diagonal cut */}
+      <svg
+        className="absolute bottom-0 right-0"
+        width="16"
+        height="16"
+        style={{ pointerEvents: 'none' }}
+      >
+        <line
+          x1="0"
+          y1="16"
+          x2="16"
+          y2="0"
+          stroke="var(--border)"
+          strokeWidth="1"
+        />
+      </svg>
+
       {/* Diagonal accent in bottom-right corner */}
-      <div 
+      <div
         className="absolute bottom-0 right-0 w-20 h-20 opacity-10"
         style={{
           background: 'var(--primary)',
